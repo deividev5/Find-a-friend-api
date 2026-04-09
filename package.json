@@ -1,0 +1,44 @@
+{
+  "name": "find-a-friend-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node build/server.cjs",
+    "build": "tsup src --out-dir build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.3",
+    "@eslint/js": "9.39.2",
+    "@rocketseat/eslint-config": "2.2.2",
+    "@types/node": "25.5.2",
+    "@typescript-eslint/parser": "8.58.1",
+    "eslint": "9.39.2",
+    "globals": "17.4.0",
+    "install": "0.13.0",
+    "jiti": "2.6.1",
+    "npm": "11.12.1",
+    "prisma": "4.10.1",
+    "tsup": "8.5.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.58.0"
+  },
+  "dependencies": {
+    "@prisma/client": "4.10.1",
+    "@types/bcryptjs": "2.4.6",
+    "@typescript-eslint/eslint-plugin": "8.58.1",
+    "bcryptjs": "3.0.3",
+    "dotenv": "17.4.1",
+    "eslint-config-standart": "0.2.0",
+    "fastify": "5.8.4",
+    "zod": "4.3.6"
+  }
+}

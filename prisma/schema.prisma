@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Org {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  cep        String
+  password_hash   String
+  phone      String
+  address    String 
+  city       String
+  state      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  pets       Pet[]
+@@map("orgs")
+}
+
+model Pet {
+  id         String   @id @default(uuid())
+  name        String
+  description String
+  age         Int
+  energyLevel Int
+  size        String
+  independenceLevel Int
+  requirements String[]
+  org_id       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  photos      Photo[]
+  org         Org      @relation(fields: [org_id], references: [id])
+@@map("pets")
+  
+}
+
+model Photo {
+  id String @id @default(uuid())
+  url String
+  pet_id String
+  pet Pet @relation(fields: [pet_id], references: [id])
+}
