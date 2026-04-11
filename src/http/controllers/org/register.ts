@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { RegisterUseCase } from '@/use-cases/register.js'
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { PrismaOrgsRepository } from '@/repositories/prisma/prisma-orgs-repository.ts'
 import { UserAlreadyExistsError } from '@/use-cases/errors/user-already-exists-error.ts'
+import { makeRegisterUseCase } from '@/use-cases/factories/make-register-use-case.ts'
 
 export async function registerController(
   request: FastifyRequest,
@@ -26,9 +25,8 @@ export async function registerController(
 
   // Chamada do caso de uso para registrar o usuário
   try {
-    // Instanciação do repositório de organizações e do caso de uso de registro
-    const prismaOrgsRepository = new PrismaOrgsRepository()
-    const registerUseCase = new RegisterUseCase(prismaOrgsRepository)
+    // Criação da instância do caso de uso de registro
+    const registerUseCase = makeRegisterUseCase()
 
     // Execução do caso de uso de registro com os dados validados
     await registerUseCase.execute({

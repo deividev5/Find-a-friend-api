@@ -5,6 +5,7 @@ import { z } from 'zod'
 // Define o schema para as variáveis de ambiente esperadas
 const envSchema = z.object({
   PORT: z.coerce.number().default(3333),
+  JWT_SECRET: z.string(),
   NODE_ENV: z.enum(['dev', 'test', 'production']),
 })
 

@@ -1,6 +1,7 @@
 import { OrgsRepository } from '@/repositories/orgs-repository.ts'
 import { hash } from 'bcryptjs'
 import { UserAlreadyExistsError } from './errors/user-already-exists-error.ts'
+import { Org } from '@prisma/client'
 
 // Interface para definir os dados necessários para o registro de um usuário
 interface RegisterUseCaseRequest {
@@ -12,6 +13,11 @@ interface RegisterUseCaseRequest {
   address: string
   city: string
   state: string
+}
+
+// Interface para definir a resposta do caso de uso de registro de um usuário
+interface RegisterUseCaseResponse {
+  org: Org
 }
 
 // Classe que representa o caso de uso de registro de um usuário
@@ -29,7 +35,7 @@ export class RegisterUseCase {
     address,
     city,
     state,
-  }: RegisterUseCaseRequest) {
+  }: RegisterUseCaseRequest): Promise<RegisterUseCaseResponse> {
     // Hash da senha do usuário com um custo 6
     const passwordHash = await hash(password, 6)
 
@@ -42,7 +48,7 @@ export class RegisterUseCase {
     }
 
     // Mas se tudo estiver correto, criamos um novo usuáro no banco de dados
-    await this.orgsRepository.create({
+    const org = await this.orgsRepository.create({
       name,
       email,
       password_hash: passwordHash,
@@ -52,5 +58,8 @@ export class RegisterUseCase {
       city,
       state,
     })
+
+    // E retornamos o usuário criado
+    return { org }
   }
 }

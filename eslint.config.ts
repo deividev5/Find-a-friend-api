@@ -28,7 +28,7 @@ export default [
       },
     },
     rules: {
-      'camelcase': 'off',
+      camelcase: 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'error',
       'no-useless-constructor': 'off',
